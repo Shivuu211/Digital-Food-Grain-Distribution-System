@@ -1,0 +1,6 @@
+{
+  "name": "Digital Food Grain Distribution System",
+  "description": "A full-stack digital food grain distribution system (MERN stack) with BPL card verification, godown stock tracking, ration distribution, schedules, and analytics for customers, officers, and admins.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

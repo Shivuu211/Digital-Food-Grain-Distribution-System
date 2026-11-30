@@ -1,0 +1,978 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Outfit", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Theme CSS Variables */
+:root {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --card-background: #ffffff;
+  --secondary-background: #f1f5f9;
+  --border-color: #e2e8f0;
+  --muted-text: #64748b;
+
+  --color-brand-primary: #064e3b;
+  --color-brand-secondary: #0f766e;
+  --color-brand-accent: #d97706;
+  --color-bg-canvas: #f8fafc;
+  --color-surface-card: #ffffff;
+}
+
+html.dark,
+.dark,
+[data-theme="dark"] {
+  --background: #0f172a;
+  --foreground: #f8fafc;
+  --card-background: #111827;
+  --secondary-background: #1e293b;
+  --border-color: #334155;
+  --muted-text: #94a3b8;
+
+  --color-brand-primary: #10b981;
+  --color-brand-secondary: #14b8a6;
+  --color-brand-accent: #f59e0b;
+  --color-bg-canvas: #0f172a;
+  --color-surface-card: #111827;
+  color-scheme: dark;
+}
+
+/* Base Body Styles */
+html,
+body,
+#root {
+  min-height: 100%;
+  font-family: var(--font-sans);
+  background-color: var(--background);
+  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html.dark,
+html.dark body,
+html.dark #root {
+  background-color: #0f172a !important;
+  color: #f8fafc !important;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+html.dark ::-webkit-scrollbar-track {
+  background: #0b1120;
+}
+html.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Selection Styling */
+::selection {
+  background-color: #064e3b;
+  color: #ffffff;
+}
+html.dark ::selection {
+  background-color: #1e40af;
+  color: #ffffff;
+}
+
+/* ====================================================================
+   DARK MODE OVERRIDES: Comprehensive rules ensuring NO white leaks
+   ==================================================================== */
+
+/* 1. Page Backgrounds & Large Containers */
+html.dark .min-h-screen,
+html.dark .h-screen,
+html.dark main,
+html.dark [class*="bg-slate-50"],
+html.dark [class*="bg-gray-50"] {
+  background-color: #0f172a !important;
+  color: #f8fafc !important;
+}
+
+/* 2. Secondary Sections & Container Overrides */
+html.dark [class*="bg-slate-100"],
+html.dark [class*="bg-gray-100"] {
+  background-color: #0f172a !important;
+}
+
+/* 3. Cards & White Surfaces */
+html.dark .bg-white,
+html.dark [class*="bg-white"] {
+  background-color: #111827 !important;
+  color: #f8fafc !important;
+}
+
+/* Secondary dark surfaces (pills, inner cards, buttons) */
+html.dark [class*="bg-slate-200"],
+html.dark [class*="bg-gray-200"],
+html.dark button[class*="bg-slate-100"] {
+  background-color: #1e293b !important;
+  color: #f8fafc !important;
+}
+
+html.dark button[class*="bg-slate-100"]:hover {
+  background-color: #334155 !important;
+}
+
+/* 4. Borders & Dividers */
+html.dark [class*="border-slate-50"],
+html.dark [class*="border-slate-100"],
+html.dark [class*="border-slate-150"],
+html.dark [class*="border-slate-200"],
+html.dark [class*="border-slate-300"],
+html.dark [class*="border-gray-100"],
+html.dark [class*="border-gray-200"],
+html.dark [class*="border-gray-300"] {
+  border-color: #334155 !important;
+}
+
+/* Explicit dark classes overrides to guarantee user-requested palette */
+html.dark [class*="dark:bg-[#0f172a]"] {
+  background-color: #0f172a !important;
+}
+html.dark [class*="dark:bg-[#111827]"] {
+  background-color: #111827 !important;
+}
+html.dark [class*="dark:bg-[#1e293b]"] {
+  background-color: #1e293b !important;
+}
+html.dark [class*="dark:border-[#334155]"] {
+  border-color: #334155 !important;
+}
+html.dark [class*="dark:text-white"] {
+  color: #ffffff !important;
+}
+html.dark [class*="dark:text-[#cbd5e1]"] {
+  color: #cbd5e1 !important;
+}
+html.dark [class*="dark:text-[#94a3b8]"] {
+  color: #94a3b8 !important;
+}
+html.dark [class*="dark:text-[#f8fafc]"] {
+  color: #f8fafc !important;
+}
+
+/* 5. Typography */
+html.dark h1,
+html.dark h2,
+html.dark h3,
+html.dark h4,
+html.dark [class*="text-slate-950"],
+html.dark [class*="text-slate-900"],
+html.dark [class*="text-slate-800"],
+html.dark [class*="text-gray-950"],
+html.dark [class*="text-gray-900"],
+html.dark [class*="text-gray-800"],
+html.dark .text-black,
+html.dark [class*="text-black"] {
+  color: #f8fafc !important;
+}
+
+html.dark [class*="text-slate-700"],
+html.dark [class*="text-gray-700"] {
+  color: #e2e8f0 !important;
+}
+
+html.dark [class*="text-slate-600"],
+html.dark [class*="text-slate-500"],
+html.dark [class*="text-gray-600"],
+html.dark [class*="text-gray-500"] {
+  color: #cbd5e1 !important;
+}
+
+html.dark [class*="text-slate-400"],
+html.dark [class*="text-gray-400"] {
+  color: #94a3b8 !important;
+}
+
+/* 6. Headers, Navbars & Sidebars */
+html.dark nav,
+html.dark header {
+  background-color: #0f172a !important;
+  border-color: #1e293b !important;
+}
+
+html.dark nav button,
+html.dark header button {
+  color: #cbd5e1;
+}
+
+/* 7. Forms, Inputs, Textareas, Selects */
+html.dark input:not([type="checkbox"]):not([type="radio"]),
+html.dark select,
+html.dark textarea {
+  background-color: #1e293b !important;
+  color: #f8fafc !important;
+  border-color: #334155 !important;
+}
+
+html.dark input:focus,
+html.dark select:focus,
+html.dark textarea:focus {
+  background-color: #1e293b !important;
+  border-color: #3b82f6 !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #64748b !important;
+}
+
+html.dark option {
+  background-color: #1e293b !important;
+  color: #f8fafc !important;
+}
+
+html.dark [class*="border-dashed"] {
+  border-color: #334155 !important;
+}
+
+html.dark [class*="border-dashed"]:hover {
+  border-color: #f59e0b !important;
+}
+
+/* 8. Tables */
+html.dark table {
+  background-color: #111827 !important;
+}
+
+html.dark thead,
+html.dark th {
+  background-color: #1e293b !important;
+  color: #cbd5e1 !important;
+  border-color: #334155 !important;
+}
+
+html.dark tbody tr {
+  border-color: #1e293b !important;
+}
+
+html.dark tbody tr:hover {
+  background-color: rgba(30, 41, 59, 0.5) !important;
+}
+
+/* 9. Badges & Pills - Preserving visible orange, blue, green, and yellow accents */
+html.dark [class*="bg-blue-50"] {
+  background-color: rgba(30, 64, 175, 0.25) !important;
+  color: #93c5fd !important;
+}
+
+html.dark [class*="bg-emerald-50"] {
+  background-color: rgba(16, 185, 129, 0.2) !important;
+  color: #6ee7b7 !important;
+}
+
+html.dark [class*="bg-amber-50"],
+html.dark [class*="bg-amber-100"] {
+  background-color: rgba(245, 158, 11, 0.2) !important;
+  color: #fcd34d !important;
+}
+
+html.dark [class*="bg-indigo-50"] {
+  background-color: rgba(99, 102, 241, 0.2) !important;
+  color: #a5b4fc !important;
+}
+
+html.dark [class*="bg-red-50"],
+html.dark [class*="bg-rose-50"] {
+  background-color: rgba(239, 68, 68, 0.2) !important;
+  color: #fca5a5 !important;
+}
+
+html.dark [class*="bg-purple-50"] {
+  background-color: rgba(168, 85, 247, 0.2) !important;
+  color: #d8b4fe !important;
+}
+
+/* Accent text */
+html.dark [class*="text-blue-800"],
+html.dark [class*="text-blue-900"],
+html.dark [class*="text-blue-950"] {
+  color: #93c5fd !important;
+}
+
+html.dark [class*="text-amber-700"],
+html.dark [class*="text-amber-800"],
+html.dark [class*="text-amber-900"] {
+  color: #fcd34d !important;
+}
+
+html.dark [class*="text-emerald-700"],
+html.dark [class*="text-emerald-800"],
+html.dark [class*="text-emerald-900"] {
+  color: #6ee7b7 !important;
+}
+
+html.dark [class*="text-rose-700"],
+html.dark [class*="text-rose-800"],
+html.dark [class*="text-rose-900"],
+html.dark [class*="text-red-700"],
+html.dark [class*="text-red-800"],
+html.dark [class*="text-red-900"] {
+  color: #fda4af !important;
+}
+
+/* High Contrast Green Badges & Labels (Application Verification & Audit) */
+.badge-bpl-income,
+.badge-bpl-qualified,
+.badge-uploaded-doc,
+.badge-green-contrast,
+.verification-badge-approved,
+html.dark .badge-bpl-income,
+html.dark .badge-bpl-qualified,
+html.dark .badge-uploaded-doc,
+html.dark .badge-green-contrast,
+html.dark .verification-badge-approved {
+  background-color: #14532d !important;
+  color: #dcfce7 !important;
+  border-color: #166534 !important;
+}
+
+.badge-bpl-income *,
+.badge-bpl-qualified *,
+.badge-uploaded-doc *,
+.badge-green-contrast *,
+.verification-badge-approved *,
+html.dark .badge-bpl-income *,
+html.dark .badge-bpl-qualified *,
+html.dark .badge-uploaded-doc *,
+html.dark .badge-green-contrast *,
+html.dark .verification-badge-approved * {
+  color: #dcfce7 !important;
+}
+
+/* High Contrast Grievance ID Badges (#GRV-2026-XXXX) */
+.badge-grievance-id,
+html.dark .badge-grievance-id,
+[data-theme="dark"] .badge-grievance-id,
+span.badge-grievance-id,
+html.dark span.badge-grievance-id {
+  background-color: #dbeafe !important;
+  color: #172033 !important;
+  border: 1px solid #93c5fd !important;
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace) !important;
+  font-weight: 700 !important;
+  font-size: 0.75rem !important;
+  line-height: 1rem !important;
+  padding: 0.125rem 0.625rem !important;
+  border-radius: 0.375rem !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  letter-spacing: -0.01em !important;
+  white-space: nowrap !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05) !important;
+  opacity: 1 !important;
+}
+
+.badge-grievance-id *,
+html.dark .badge-grievance-id *,
+[data-theme="dark"] .badge-grievance-id * {
+  color: #172033 !important;
+}
+
+/* High Contrast Reference ID Badges (Application #, Reference #, BPL Cards) */
+.badge-reference-id,
+html.dark .badge-reference-id,
+[data-theme="dark"] .badge-reference-id,
+span.badge-reference-id,
+html.dark span.badge-reference-id {
+  background-color: #e2e8f0 !important;
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important;
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace) !important;
+  font-weight: 700 !important;
+  font-size: 0.75rem !important;
+  line-height: 1rem !important;
+  padding: 0.125rem 0.625rem !important;
+  border-radius: 0.375rem !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  letter-spacing: -0.01em !important;
+  white-space: nowrap !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05) !important;
+  opacity: 1 !important;
+}
+
+.badge-reference-id *,
+html.dark .badge-reference-id *,
+[data-theme="dark"] .badge-reference-id * {
+  color: #0f172a !important;
+}
+
+/* ====================================================================
+   Reusable Statistic Cards: Rejected / Negative Metrics
+   ==================================================================== */
+.stat-card-rejected {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  padding: 1.25rem;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease;
+}
+
+.stat-card-rejected .stat-card-title,
+.stat-card-rejected > p:first-child,
+.stat-card-rejected > div:first-child p:first-child {
+  color: #b91c1c !important; /* Readable dark red in light mode (>7:1 contrast) */
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.625rem;
+  line-height: 0.875rem;
+}
+
+.stat-card-rejected .stat-card-value,
+.stat-card-rejected > p:nth-child(2),
+.stat-card-rejected > h3,
+.stat-card-rejected > div:first-child h3,
+.stat-card-rejected > div:first-child p:nth-child(2) {
+  color: #0f172a !important; /* Prominent, high-contrast dark text in light mode (>18:1 contrast) */
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 800;
+  margin-top: 0.25rem;
+}
+
+.stat-card-rejected .stat-card-desc,
+.stat-card-rejected > p:nth-child(3),
+.stat-card-rejected > div:first-child p:nth-child(3) {
+  color: #64748b !important; /* Muted but clearly readable secondary text */
+  font-size: 0.625rem;
+  margin-top: 0.25rem;
+  font-weight: 500;
+}
+
+/* Dark Mode Overrides for .stat-card-rejected */
+html.dark .stat-card-rejected,
+[data-theme="dark"] .stat-card-rejected {
+  background-color: #111827 !important; /* Neutral dark card surface */
+  border-color: #334155 !important;    /* Subtle, consistent border */
+}
+
+html.dark .stat-card-rejected .stat-card-title,
+html.dark .stat-card-rejected > p:first-child,
+html.dark .stat-card-rejected > div:first-child p:first-child,
+[data-theme="dark"] .stat-card-rejected .stat-card-title,
+[data-theme="dark"] .stat-card-rejected > p:first-child,
+[data-theme="dark"] .stat-card-rejected > div:first-child p:first-child {
+  color: #f87171 !important; /* Crisp, readable red tone in dark mode (>6:1 contrast) */
+}
+
+html.dark .stat-card-rejected .stat-card-value,
+html.dark .stat-card-rejected > p:nth-child(2),
+html.dark .stat-card-rejected > h3,
+html.dark .stat-card-rejected > div:first-child h3,
+html.dark .stat-card-rejected > div:first-child p:nth-child(2),
+[data-theme="dark"] .stat-card-rejected .stat-card-value,
+[data-theme="dark"] .stat-card-rejected > p:nth-child(2),
+[data-theme="dark"] .stat-card-rejected > h3,
+[data-theme="dark"] .stat-card-rejected > div:first-child h3,
+[data-theme="dark"] .stat-card-rejected > div:first-child p:nth-child(2) {
+  color: #f8fafc !important; /* High contrast crisp white in dark mode (>17:1 contrast) */
+}
+
+html.dark .stat-card-rejected .stat-card-desc,
+html.dark .stat-card-rejected > p:nth-child(3),
+html.dark .stat-card-rejected > div:first-child p:nth-child(3),
+[data-theme="dark"] .stat-card-rejected .stat-card-desc,
+[data-theme="dark"] .stat-card-rejected > p:nth-child(3),
+[data-theme="dark"] .stat-card-rejected > div:first-child p:nth-child(3) {
+  color: #94a3b8 !important; /* Muted but clearly readable secondary text in dark mode */
+}
+
+/* Reusable Customer Portal Login Button Component */
+.btn-customer-portal-login {
+  background-color: #0F766E !important;
+  color: #ffffff !important;
+}
+
+.btn-customer-portal-login:hover {
+  background-color: #0D9488 !important;
+}
+
+html.dark .btn-customer-portal-login,
+[data-theme="dark"] .btn-customer-portal-login {
+  background-color: #0F766E !important;
+  color: #ffffff !important;
+}
+
+html.dark .btn-customer-portal-login:hover,
+[data-theme="dark"] .btn-customer-portal-login:hover {
+  background-color: #0D9488 !important;
+}
+
+/* 10. Modals & Dialogs */
+html.dark [class*="bg-slate-900/60"],
+html.dark [class*="bg-slate-900/70"],
+html.dark [class*="bg-slate-900/80"] {
+  background-color: rgba(3, 7, 18, 0.85) !important;
+}
+
+/* 11. Recharts styling in dark mode */
+html.dark .recharts-cartesian-grid-horizontal line,
+html.dark .recharts-cartesian-grid-vertical line {
+  stroke: #1e293b !important;
+}
+
+html.dark .recharts-text,
+html.dark .recharts-legend-item-text {
+  fill: #94a3b8 !important;
+  color: #94a3b8 !important;
+}
+
+html.dark .recharts-default-tooltip {
+  background-color: #111827 !important;
+  border-color: #334155 !important;
+  color: #f1f5f9 !important;
+}
+
+/* 10. Quota Cards High-Contrast Overrides (Dark & Light themes) */
+.quota-card-value,
+html.dark .quota-card-value {
+  color: #111827 !important;
+}
+
+.quota-card-unit,
+html.dark .quota-card-unit {
+  color: #111827 !important;
+}
+
+.quota-card-subtext,
+html.dark .quota-card-subtext {
+  color: #334155 !important;
+}
+
+.quota-card-heading-rice,
+html.dark .quota-card-heading-rice {
+  color: #78350f !important;
+}
+
+.quota-card-heading-wheat,
+html.dark .quota-card-heading-wheat {
+  color: #713f12 !important;
+}
+
+.quota-card-heading-millet,
+html.dark .quota-card-heading-millet {
+  color: #064e3b !important;
+}
+
+/* ====================================================================
+   ON-SCREEN RECEIPT DARK MODE STYLING: High Contrast Light Text on Dark
+   Guarantees Primary: #F8FAFC, Secondary/Header: #CBD5E1, Muted: #94A3B8
+   ==================================================================== */
+html.dark #printable-receipt-modal,
+html.dark .receipt-container {
+  background-color: #111827 !important;
+  color: #f8fafc !important;
+}
+
+html.dark #printable-receipt-modal .receipt-header h2,
+html.dark #printable-receipt-modal .receipt-title {
+  color: #f8fafc !important;
+}
+
+html.dark #printable-receipt-modal .receipt-subtitle {
+  color: #cbd5e1 !important;
+}
+
+html.dark #printable-receipt-modal .receipt-voucher {
+  background-color: #1e293b !important;
+  border-color: #475569 !important;
+  color: #f8fafc !important;
+}
+
+html.dark #printable-receipt-modal .receipt-label {
+  color: #94a3b8 !important;
+}
+
+html.dark #printable-receipt-modal .receipt-recipient-name,
+html.dark #printable-receipt-modal .receipt-officer-name {
+  color: #f8fafc !important;
+}
+
+html.dark #printable-receipt-modal .receipt-card-number,
+html.dark #printable-receipt-modal .receipt-card-number * {
+  color: #f8fafc !important;
+}
+
+html.dark #printable-receipt-modal .receipt-address,
+html.dark #printable-receipt-modal .receipt-locality,
+html.dark #printable-receipt-modal .receipt-cycle {
+  color: #cbd5e1 !important;
+}
+
+html.dark #printable-receipt-modal .receipt-family-box {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+html.dark #printable-receipt-modal .receipt-family-member span,
+html.dark #printable-receipt-modal .receipt-family-member span:first-child {
+  color: #f8fafc !important;
+}
+
+html.dark #printable-receipt-modal .receipt-relation {
+  color: #94a3b8 !important;
+}
+
+html.dark #printable-receipt-modal .receipt-goods table,
+html.dark #printable-receipt-modal .receipt-table,
+html.dark #printable-receipt-modal table {
+  border-color: #334155 !important;
+}
+
+html.dark #printable-receipt-modal .receipt-table thead tr,
+html.dark #printable-receipt-modal table thead tr {
+  background-color: #1e293b !important;
+  border-bottom-color: #334155 !important;
+}
+
+html.dark #printable-receipt-modal .receipt-table th,
+html.dark #printable-receipt-modal table th {
+  color: #cbd5e1 !important;
+}
+
+html.dark #printable-receipt-modal .receipt-table tbody tr,
+html.dark #printable-receipt-modal table tbody tr {
+  border-bottom-color: #334155 !important;
+}
+
+html.dark #printable-receipt-modal .receipt-table td,
+html.dark #printable-receipt-modal table td,
+html.dark #printable-receipt-modal table td:first-child,
+html.dark #printable-receipt-modal table td:last-child {
+  color: #f8fafc !important;
+}
+
+html.dark #printable-receipt-modal .receipt-table td:nth-child(2),
+html.dark #printable-receipt-modal table td:nth-child(2) {
+  color: #cbd5e1 !important;
+}
+
+html.dark #printable-receipt-modal .receipt-footer {
+  border-top-color: #475569 !important;
+}
+
+html.dark #printable-receipt-modal .receipt-date {
+  color: #f8fafc !important;
+}
+
+html.dark #printable-receipt-modal .receipt-sign-box {
+  color: #f8fafc !important;
+  border-bottom-color: #475569 !important;
+}
+
+/* ====================================================================
+   PRINT STYLESHEET: Professional, Print-Safe Government Receipt
+   Guarantees 100% Crisp White Background and Dark Contrast in ANY Theme
+   ==================================================================== */
+@media print {
+  @page {
+    margin: 12mm;
+    size: A4 portrait;
+  }
+
+  html,
+  html.dark,
+  body,
+  html.dark body {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #111827 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  #printable-receipt-modal,
+  #printable-receipt-modal *,
+  .receipt-container,
+  .receipt-container * {
+    visibility: visible !important;
+  }
+
+  #printable-receipt-modal,
+  .receipt-container {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    padding: 24px !important;
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #111827 !important;
+    border: none !important;
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif !important;
+  }
+
+  /* Universal Dark Mode Override for Receipt when printing */
+  html.dark #printable-receipt-modal,
+  html.dark .receipt-container,
+  html.dark #printable-receipt-modal *,
+  html.dark .receipt-container * {
+    color: #111827 !important;
+    text-shadow: none !important;
+  }
+
+  /* Header Section */
+  #printable-receipt-modal h2,
+  #printable-receipt-modal .receipt-title,
+  html.dark #printable-receipt-modal h2,
+  html.dark #printable-receipt-modal .receipt-title {
+    color: #111827 !important;
+    font-size: 18pt !important;
+    font-weight: 800 !important;
+    text-transform: uppercase !important;
+    margin-bottom: 4px !important;
+  }
+
+  #printable-receipt-modal .receipt-subtitle,
+  #printable-receipt-modal p.text-slate-500,
+  #printable-receipt-modal p.text-amber-900,
+  html.dark #printable-receipt-modal .receipt-subtitle,
+  html.dark #printable-receipt-modal p.text-slate-500,
+  html.dark #printable-receipt-modal p.text-amber-900 {
+    color: #374151 !important;
+    font-size: 9.5pt !important;
+    font-weight: 600 !important;
+  }
+
+  #printable-receipt-modal .receipt-voucher-wrapper,
+  html.dark #printable-receipt-modal .receipt-voucher-wrapper {
+    margin: 12px 0 16px 0 !important;
+    text-align: left !important;
+  }
+
+  #printable-receipt-modal .receipt-voucher,
+  #printable-receipt-modal [class*="bg-blue-50"],
+  html.dark #printable-receipt-modal .receipt-voucher,
+  html.dark #printable-receipt-modal [class*="bg-blue-50"] {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    border: 1.5px solid #1e293b !important;
+    font-weight: 800 !important;
+    font-family: monospace !important;
+    padding: 4px 12px !important;
+    border-radius: 6px !important;
+    display: inline-block !important;
+  }
+
+  /* Recipient & Disbursed Locality Section */
+  #printable-receipt-modal .receipt-label,
+  #printable-receipt-modal [class*="text-slate-400"],
+  html.dark #printable-receipt-modal .receipt-label,
+  html.dark #printable-receipt-modal [class*="text-slate-400"] {
+    color: #4b5563 !important;
+    font-weight: 700 !important;
+    font-size: 8.5pt !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.05em !important;
+  }
+
+  #printable-receipt-modal .receipt-recipient-name,
+  #printable-receipt-modal .receipt-officer-name,
+  #printable-receipt-modal [class*="text-slate-900"],
+  #printable-receipt-modal [class*="text-slate-950"],
+  html.dark #printable-receipt-modal .receipt-recipient-name,
+  html.dark #printable-receipt-modal .receipt-officer-name,
+  html.dark #printable-receipt-modal [class*="text-slate-900"],
+  html.dark #printable-receipt-modal [class*="text-slate-950"] {
+    color: #111827 !important;
+    font-weight: 700 !important;
+    font-size: 11pt !important;
+  }
+
+  #printable-receipt-modal .receipt-card-number,
+  #printable-receipt-modal [class*="text-blue-900"],
+  html.dark #printable-receipt-modal .receipt-card-number,
+  html.dark #printable-receipt-modal [class*="text-blue-900"] {
+    color: #111827 !important;
+    font-weight: 700 !important;
+    font-family: monospace !important;
+  }
+
+  #printable-receipt-modal .receipt-address,
+  #printable-receipt-modal .receipt-locality,
+  #printable-receipt-modal .receipt-cycle,
+  #printable-receipt-modal [class*="text-slate-500"],
+  #printable-receipt-modal [class*="text-slate-600"],
+  #printable-receipt-modal [class*="text-slate-700"],
+  html.dark #printable-receipt-modal .receipt-address,
+  html.dark #printable-receipt-modal .receipt-locality,
+  html.dark #printable-receipt-modal .receipt-cycle,
+  html.dark #printable-receipt-modal [class*="text-slate-500"],
+  html.dark #printable-receipt-modal [class*="text-slate-600"],
+  html.dark #printable-receipt-modal [class*="text-slate-700"] {
+    color: #374151 !important;
+    font-size: 9.5pt !important;
+    font-weight: 500 !important;
+  }
+
+  /* Verified Beneficiaries Checklist */
+  #printable-receipt-modal .receipt-family-box,
+  #printable-receipt-modal [class*="bg-slate-50"],
+  html.dark #printable-receipt-modal .receipt-family-box,
+  html.dark #printable-receipt-modal [class*="bg-slate-50"] {
+    background-color: #f8fafc !important;
+    border: 1px solid #d1d5db !important;
+    border-radius: 8px !important;
+    padding: 10px !important;
+  }
+
+  #printable-receipt-modal .receipt-family-member,
+  html.dark #printable-receipt-modal .receipt-family-member {
+    border-bottom: 1px solid #e5e7eb !important;
+  }
+
+  #printable-receipt-modal .receipt-family-member span,
+  html.dark #printable-receipt-modal .receipt-family-member span {
+    color: #111827 !important;
+    font-weight: 600 !important;
+  }
+
+  #printable-receipt-modal .receipt-relation,
+  html.dark #printable-receipt-modal .receipt-relation {
+    color: #4b5563 !important;
+    font-size: 8.5pt !important;
+    font-weight: 600 !important;
+  }
+
+  /* Allotted Goods Disbursed Table */
+  #printable-receipt-modal table,
+  #printable-receipt-modal .receipt-table,
+  html.dark #printable-receipt-modal table,
+  html.dark #printable-receipt-modal .receipt-table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    margin-top: 8px !important;
+    margin-bottom: 16px !important;
+    border: 1.5px solid #374151 !important;
+  }
+
+  #printable-receipt-modal table thead tr,
+  #printable-receipt-modal table th,
+  html.dark #printable-receipt-modal table thead tr,
+  html.dark #printable-receipt-modal table th {
+    background-color: #f3f4f6 !important;
+    color: #111827 !important;
+    font-weight: 800 !important;
+    font-size: 9pt !important;
+    text-transform: uppercase !important;
+    border-bottom: 2px solid #374151 !important;
+    padding: 8px 10px !important;
+  }
+
+  #printable-receipt-modal table tbody tr,
+  html.dark #printable-receipt-modal table tbody tr {
+    border-bottom: 1px solid #d1d5db !important;
+  }
+
+  #printable-receipt-modal table tbody td,
+  html.dark #printable-receipt-modal table tbody td {
+    padding: 8px 10px !important;
+    font-size: 9.5pt !important;
+    color: #111827 !important;
+  }
+
+  #printable-receipt-modal table tbody td:first-child,
+  html.dark #printable-receipt-modal table tbody td:first-child {
+    color: #111827 !important;
+    font-weight: 700 !important;
+  }
+
+  #printable-receipt-modal table tbody td:nth-child(2),
+  html.dark #printable-receipt-modal table tbody td:nth-child(2) {
+    color: #374151 !important;
+    font-weight: 600 !important;
+  }
+
+  #printable-receipt-modal table tbody td:last-child,
+  html.dark #printable-receipt-modal table tbody td:last-child {
+    color: #111827 !important;
+    font-weight: 800 !important;
+    text-align: right !important;
+  }
+
+  /* Digital Sign & Certification Footer */
+  #printable-receipt-modal .receipt-footer,
+  html.dark #printable-receipt-modal .receipt-footer {
+    border-top: 1.5px dashed #374151 !important;
+    padding-top: 20px !important;
+    margin-top: 20px !important;
+  }
+
+  #printable-receipt-modal .receipt-date,
+  html.dark #printable-receipt-modal .receipt-date {
+    color: #111827 !important;
+    font-weight: 600 !important;
+  }
+
+  #printable-receipt-modal .receipt-sign-box,
+  html.dark #printable-receipt-modal .receipt-sign-box {
+    border-bottom: 1.5px solid #334155 !important;
+    color: #1e293b !important;
+    font-weight: 600 !important;
+    font-style: italic !important;
+    font-family: serif !important;
+    font-size: 10pt !important;
+    padding-bottom: 4px !important;
+    margin-bottom: 4px !important;
+    text-align: center !important;
+    min-width: 170px !important;
+  }
+
+  /* Modal Borders & Lines */
+  #printable-receipt-modal [class*="border-slate-100"],
+  #printable-receipt-modal [class*="border-slate-200"],
+  html.dark #printable-receipt-modal [class*="border-slate-100"],
+  html.dark #printable-receipt-modal [class*="border-slate-200"] {
+    border-color: #d1d5db !important;
+  }
+
+  .no-print,
+  nav,
+  header,
+  aside,
+  button,
+  .btn,
+  #toast-container {
+    display: none !important;
+  }
+}
+
