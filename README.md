@@ -66,3 +66,7 @@ Click **Demo Auto-Fill** on any of the login modals to automatically enter:
 - **BPL Card Holder**: Card Number: `BPL293847581` / Password: `Customer@123`
 - **Area Ration Officer**: Email: `rajesh.officer@grain.gov.in` / Password: `Officer@123`
 - **Ministry Admin**: Email: `admin@grain.gov.in` / Password: `Admin@123`
+---
+
+### Project Information
+Built using JavaScript, React, Node.js, and other modern web technologies.
